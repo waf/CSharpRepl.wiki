@@ -1,31 +1,82 @@
-The following options can be provided at the command line:
+# Configuring C# REPL
 
-## Command Line Options
+C# REPL is configured with command-line options. The same options can be saved to a config file or a response file so they apply to every session.
 
-- Usage: `csharprepl [OPTIONS] [@response-file.rsp] [script-file.csx] [-- <additional-arguments>]`
-  - **[OPTIONS]** can be provided at the command line, or via a **[@response-file.rsp]**.
-  - **[script-file.csx]**, if provided, will be executed before the prompt starts. Arguments to this script can be passed as `<additional-arguments>` and will be available in a global `args` variable.
-- OPTIONS:
-  - **-r <dll>** or **--reference <dll>**: Reference assemblies, nuget packages, and csproj files. Can be specified multiple times.
-  - **-u <namespace>** or **--using <namespace>**: Add using statement. Can be specified multiple times.
-  - **-f <framework>** or **--framework <framework>**: Reference a shared framework.
-    - Available shared frameworks: Microsoft.NETCore.App (default), Microsoft.AspNetCore.App, Microsoft.WindowsDesktop.App
-  - **-t <theme.json>** or **--theme <theme.json>**: Read a theme file for syntax highlighting. Respects the NO_COLOR standard.
-    - Available default themes: `themes\dracula.json`, `themes\VisualStudio_BlueExtraContrast.json`, `themes\VisualStudio_Dark.json (default)`, `themes\VisualStudio_Light.json`
-  - **--useTerminalPaletteTheme**: Ignores theme loaded from file and uses default theme with terminal palette colors. Respects the NO_COLOR standard.
-  - **--prompt**: Formatted prompt string.
-  - **--useUnicode**: UTF8 output encoding will be enabled and unicode character will be used (requires terminal support).
-  - **--usePrereleaseNugets**: Determines whether prerelease NuGet versions should be taken into account when searching for the latest package version.
-  - **--tabSize <width>**: Width of tab character.
-  - **--triggerCompletionListKeys <key-binding>**: Set up key bindings for trigger completion list. Can be specified multiple times.
-  - **--newLineKeys <key-binding>**: Set up key bindings for new line character insertion. Can be specified multiple times.
-  - **--submitPromptKeys <key-binding>**:  Set up key bindings for the submit of current prompt. Can be specified multiple times.
-  - **--submitPromptDetailedKeys <key-binding>**: Set up key bindings for the submit of current prompt with detailed output. Can be specified multiple times.
-  - **--trace**: Produce a trace file in the current directory, for CSharpRepl bug reports.
-  - **-v** or **--version**: Show version number and exit.
-  - -h**** or **--help**: Show this help and exit.
+## Usage
 
-## Configuration File
+```console
+csharprepl [OPTIONS] [@response-file.rsp] [script-file.csx] [-- <script-arguments>]
+```
 
-CSharpRepl will read a configuration file located in your home directory, that can contain any of the above command line options, one per line. Run `csharprepl --configure` to launch an editor for this file. On Windows, it's located at `C:\Users\username\AppData\Roaming\.csharprepl\config.rsp` and on Linux / Mac OS it's at `~/.config/.csharprepl/config.rsp`.
+- `[OPTIONS]`: any of the options below.
+- `[@response-file.rsp]`: a file of options, one per line.
+- `[script-file.csx]`: a C# script run before the prompt starts.
+- `<script-arguments>`: forwarded to the script and available in a global `args` variable.
 
+Run `csharprepl --help` to see the options along with your installed frameworks and themes.
+
+## References and language
+
+- `-r`, `--reference <dll>`: reference an assembly, NuGet package, or csproj. Repeatable.
+- `-u`, `--using <namespace>`: add a using statement. Repeatable.
+- `-f`, `--framework <framework>`: reference a shared framework. Common values: `Microsoft.NETCore.App` (default), `Microsoft.AspNetCore.App`, `Microsoft.WindowsDesktop.App`.
+- `--usePrereleaseNugets`: consider prerelease versions when resolving the latest NuGet package.
+
+## Appearance
+
+- `-t`, `--theme <theme.json>`: syntax highlighting theme. See [Themes and Colors](Themes-and-Colors).
+- `--useTerminalPaletteTheme`: use your terminal's palette instead of a theme file.
+- `--prompt <markup>`: set the prompt string.
+- `--useUnicode`: enable UTF-8 output and unicode decorations (needs terminal support).
+- `--tabSize <width>`: width of a tab character.
+- `--culture <name>`: culture used for MSDN documentation links. Defaults to the current culture.
+
+## Non-interactive evaluation
+
+- `-e`, `--eval <code>`: run code, print the result, and exit. Mutually exclusive with `--eval-file`.
+- `--eval-file <path>`: run a `.csx` or `.cs` file, print the result, and exit.
+- `--streamPipedInput`: when input is piped through stdin, evaluate it line by line instead of as one batch.
+
+## AI completions
+
+See [AI Completions](AI-Completions).
+
+- `--openAIApiKey <key>`
+- `--openAIModel <model>`
+- `--openAIPrompt <prompt>`
+- `--openAIHistoryCount <count>`
+
+## Key bindings
+
+Each option is repeatable. See [Keyboard Shortcuts](Keyboard-Shortcuts) for the defaults.
+
+- `--triggerCompletionListKeys <binding>`: open the completion list.
+- `--newLineKeys <binding>`: insert a newline.
+- `--submitPromptKeys <binding>`: submit the prompt.
+- `--submitPromptDetailedKeys <binding>`: submit with detailed output.
+
+## Diagnostics
+
+- `--trace`: write a trace file in the current directory, for bug reports.
+- `-v`, `--version`: print the version and exit.
+- `-h`, `--help`: print help and exit.
+
+## Process inspection
+
+- `inspect <pid>`: connect to a running, inspector-enabled process. The options above also apply to the remote session.
+- `inspect init [--shell pwsh|powershell|cmd|bash|fish]`: print the environment variables to launch your app with.
+
+See [Inspecting a Running Process](Inspecting-a-Running-Process).
+
+## Config file
+
+C# REPL reads a config file containing any of the options above, one per line. Run `csharprepl --configure` to open it in your editor (it reads the `EDITOR` environment variable).
+
+Location:
+
+- Windows: `C:\Users\<username>\AppData\Roaming\.csharprepl\config.rsp`
+- Linux and macOS: `~/.config/.csharprepl/config.rsp`
+
+## Tab completion
+
+With [`dotnet-suggest`](https://github.com/dotnet/command-line-api/blob/main/docs/dotnet-suggest.md) enabled, options tab-complete, including `--framework` values and `--using` namespaces.

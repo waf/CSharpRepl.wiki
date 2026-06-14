@@ -24,7 +24,8 @@ The target's source does not need to change, but the application must opt in by 
 3. Attach by process id:
 
    ```console
-   csharprepl inspect 1234
+   csharprepl inspect list      # lists available processes to attach to, with their process ID.
+   csharprepl inspect 1234      # attaches to a process with process ID 1234.
    ```
 
 ## What you can do

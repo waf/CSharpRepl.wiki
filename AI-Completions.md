@@ -4,8 +4,7 @@ C# REPL can suggest code completions using an AI model. Suggestions are generate
 
 ## Use
 
-- Press <kbd>Ctrl+Alt+Space</kbd> at the caret to request a completion.
-- Press <kbd>Tab</kbd> to accept the suggestion.
+Press <kbd>Ctrl+Alt+Space</kbd> at the caret to request a completion. The generated code is streamed directly into the prompt at the caret position as it arrives — there is no separate suggestion to accept; it simply appears as input you can then edit or run.
 
 The feature is silently disabled until an API key is available (see below), so the default REPL needs no AI configuration.
 

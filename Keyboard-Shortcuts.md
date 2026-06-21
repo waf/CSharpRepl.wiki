@@ -11,7 +11,7 @@ C# REPL aims for an editing experience similar to Visual Studio. Several key bin
 - <kbd>Ctrl+L</kbd> or `clear`: clear the screen
 - <kbd>Ctrl+D</kbd> or `exit`: exit the REPL
 - <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>: undo / redo
-- <kbd>Ctrl+Alt+Space</kbd>: request an AI completion at the caret, then <kbd>Tab</kbd> to accept (needs an AI provider API key; see [AI Completions](AI-Completions))
+- <kbd>Ctrl+Alt+Space</kbd>: request an AI completion at the caret; the result streams directly into the prompt (needs an AI provider API key; see [AI Completions](AI-Completions))
 
 ## Editing and clipboard
 

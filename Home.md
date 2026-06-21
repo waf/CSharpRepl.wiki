@@ -20,8 +20,8 @@ csharprepl
 - [References and Scripts](References-and-Scripts): add NuGet, assembly, and project references; load `.csx` files
 - [Exploring Code](Exploring-Code): documentation, source navigation, IL and lowered C#
 - [Keyboard Shortcuts](Keyboard-Shortcuts): full key binding reference
-- [AI Completions](AI-Completions): OpenAI-powered code completion
-- [Inspecting a Running Process](Inspecting-a-Running-Process): attach to another .NET app and evaluate code inside it
+- [AI Completions](AI-Completions): AI code completion (OpenAI, Anthropic, Gemini, and more)
+- [Inspecting a Running Process](Inspecting-a-Running-Process): attach to another .NET app, evaluate code inside it, and replace live methods
 - [Configuring CSharpRepl](Configuring-CSharpRepl): command-line options and the config file
 - [Themes and Colors](Themes-and-Colors): built-in themes and custom `theme.json`
 - [Integrations](Integrations): Windows Terminal, VS Code, and shell aliases
@@ -32,7 +32,7 @@ csharprepl
 - Automatic formatting of typed input
 - Install NuGet packages and reference local projects, solutions, and assemblies
 - Dump and explore objects with rich formatting
-- Inspect a running .NET application and evaluate code against its live state
+- Inspect a running .NET application, evaluate code against its live state, and replace live methods
 - Navigate to source via Source Link
 - IL disassembly and lowered C# decompilation (Debug and Release)
-- OpenAI integration (bring your own API key)
+- AI code completion via OpenAI, Anthropic, Gemini, Grok, DeepSeek, Mistral/Codestral, or any OpenAI-compatible provider (bring your own API key)

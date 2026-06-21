@@ -35,6 +35,49 @@ The target's source does not need to change, but the application must opt in by 
 
 Type `exit` (or press <kbd>Ctrl+D</kbd>) to detach. The application keeps running, and you can reconnect later.
 
+## Modifying a running process
+
+While inspecting a process, you can replace or wrap live methods in the target. This detours the method's machine code to a delegate you define in the REPL, so the change takes effect immediately for every later call. Patching is done with the [MonoMod](https://github.com/monomod/monomod) library.
+
+### Replace a method
+
+Define a method that matches the target's signature, then point `#replace` at the fully-qualified target method. Instance methods take the instance as their first parameter:
+
+```csharp
+> decimal half(MyApp.OrderService svc, int qty, decimal unit) => qty * unit * 0.5m;
+
+> #replace MyApp.OrderService.CalculatePrice with half
+```
+
+### Wrap a method
+
+To call the original from inside your replacement, use `#wrap`. The replacement's first parameter is an `orig` delegate (a `Func<...>`/`Action<...>` matching the original's signature) that invokes the unmodified method:
+
+```csharp
+> decimal logged(Func<MyApp.OrderService, int, decimal, decimal> orig, MyApp.OrderService svc, int qty, decimal unit)
+  {
+      var price = orig(svc, qty, unit);
+      Console.WriteLine($"CalculatePrice({qty}, {unit}) = {price}");
+      return price;
+  }
+
+> #wrap MyApp.OrderService.CalculatePrice with logged
+```
+
+### List and undo patches
+
+- `#patches`: list the method replacements currently applied to the target, with their ids.
+- `#revert <id>`: undo one patch, restoring the original method.
+- `#revert all`: undo every patch.
+
+Patches take effect immediately and persist in the target until reverted or the process exits.
+
+### Method-replacement limits
+
+- The signature of your method must match the target's (with the instance prepended for instance methods, and the `orig` delegate prepended for `#wrap`).
+- `ref`/`out`/`in` parameters work with `#replace`, but not with `#wrap`.
+- Not supported: generic methods, pointer parameters, and methods the JIT has already inlined at a call site (those call sites keep the old behavior).
+
 ## Requirements and limits
 
 - `net10.0` only. The inspector and the target must both be on .NET 10.

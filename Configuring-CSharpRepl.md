@@ -39,12 +39,14 @@ Run `csharprepl --help` to see the options along with your installed frameworks 
 
 ## AI completions
 
-See [AI Completions](AI-Completions).
+See [AI Completions](AI-Completions) for the provider list and setup.
 
-- `--openAIApiKey <key>`
-- `--openAIModel <model>`
-- `--openAIPrompt <prompt>`
-- `--openAIHistoryCount <count>`
+- `--aiProvider <name>`: provider preset (`openai` default, also `anthropic`, `gemini`, `grok`, `deepseek`, `mistral`, `codestral`).
+- `--aiApiKey <key>`: API key (overrides the provider's environment variable).
+- `--aiEndpoint <url>`: base URL of an OpenAI-compatible API (overrides the provider's default endpoint).
+- `--aiModel <model>`: model to use (overrides the provider's default).
+- `--aiPrompt <prompt>`: system prompt prefixed to every submission.
+- `--aiHistoryCount <count>`: number of previous REPL entries sent as context (default `5`).
 
 ## Key bindings
 
@@ -64,9 +66,10 @@ Each option is repeatable. See [Keyboard Shortcuts](Keyboard-Shortcuts) for the 
 ## Process inspection
 
 - `inspect <pid>`: connect to a running, inspector-enabled process. The options above also apply to the remote session.
+- `inspect list`: list the running, inspector-enabled processes you can connect to.
 - `inspect init [--shell pwsh|powershell|cmd|bash|fish]`: print the environment variables to launch your app with.
 
-See [Inspecting a Running Process](Inspecting-a-Running-Process).
+Once attached, the REPL gains the `#replace`, `#wrap`, `#patches`, and `#revert` commands for modifying live methods. See [Inspecting a Running Process](Inspecting-a-Running-Process).
 
 ## Config file
 

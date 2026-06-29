@@ -13,7 +13,7 @@
 
 **Advanced**
 
-- [Inspecting a Running Process](Inspecting-a-Running-Process)
+- [Connecting to a Running Process](Connecting-to-a-Running-Process)
 - [Configuring CSharpRepl](Configuring-CSharpRepl)
 - [Themes and Colors](Themes-and-Colors)
 - [Integrations](Integrations)

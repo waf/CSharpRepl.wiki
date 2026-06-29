@@ -63,13 +63,13 @@ Each option is repeatable. See [Keyboard Shortcuts](Keyboard-Shortcuts) for the 
 - `-v`, `--version`: print the version and exit.
 - `-h`, `--help`: print help and exit.
 
-## Process inspection
+## Connecting to a process
 
-- `inspect <pid>`: connect to a running, inspector-enabled process. The options above also apply to the remote session.
-- `inspect list`: list the running, inspector-enabled processes you can connect to.
-- `inspect init [--shell pwsh|powershell|cmd|bash|fish]`: print the environment variables to launch your app with.
+- `connect <pid>`: connect to a running, connector-enabled process. The options above also apply to the remote session.
+- `connect list`: list the running, connector-enabled processes you can connect to.
+- `connect init [--shell pwsh|powershell|cmd|bash|fish]`: print the environment variables to launch your app with.
 
-Once attached, the REPL gains the `#replace`, `#wrap`, `#patches`, and `#revert` commands for modifying live methods. See [Inspecting a Running Process](Inspecting-a-Running-Process).
+Once connected, the REPL gains the `#replace`, `#wrap`, `#patches`, and `#revert` commands for modifying live methods. See [Connecting to a Running Process](Connecting-to-a-Running-Process).
 
 ## Config file
 
